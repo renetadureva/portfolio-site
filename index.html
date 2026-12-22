@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио на Елис</title>
+    <style>
+        :root {
+            --cream: #fffaf5;
+            --paper: #fffdfb;
+            --pink: #f6dadd;
+            --pink-strong: #efbfc7;
+            --burgundy: #78122d;
+            --text: #351b22;
+            --line: #e8d3d5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            color: var(--text);
+            background: var(--cream);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 0 40px;
+            border-bottom: 1px solid rgba(120, 18, 45, 0.05);
+            background: linear-gradient(90deg, #fffaf5 0%, #fff4f3 100%);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e67f83 0%, #d85c70 100%);
+            box-shadow: inset 8px 5px 14px rgba(255, 255, 255, 0.18);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        nav a {
+            display: block;
+            padding: 10px 16px;
+            border: 1px solid #e4d8d7;
+            border-radius: 999px;
+            color: var(--burgundy);
+            background: rgba(255, 255, 255, 0.45);
+            text-decoration: none;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #fff7f7;
+        }
+
+        .contact-button {
+            min-width: 116px;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 999px;
+            color: white;
+            background: var(--burgundy);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        main {
+            position: relative;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 330px;
+            display: grid;
+            grid-template-columns: 58% 42%;
+            align-items: center;
+            overflow: hidden;
+            padding: 46px 38px 42px;
+            background:
+                linear-gradient(100deg, rgba(255, 252, 249, 0.98) 0 51%, rgba(249, 228, 229, 0.72) 51% 100%);
+        }
+
+        .hero::after,
+        .about::after,
+        .interests::after {
+            content: "";
+            position: absolute;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            width: 290px;
+            height: 290px;
+            right: -70px;
+            top: -150px;
+            border: 70px solid rgba(184, 93, 105, 0.12);
+            border-radius: 48% 52% 48% 52%;
+            transform: rotate(22deg);
+        }
+
+        .hero-copy,
+        .hero-aside {
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            margin: 0 0 16px;
+            color: var(--burgundy);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        .student-tag {
+            display: inline-block;
+            margin: 0 0 18px;
+            padding: 7px 12px;
+            border: 1px solid #dcbfca;
+            border-radius: 999px;
+            color: #803451;
+            background: #fffdfb;
+            font-size: 12px;
+        }
+
+        h1 {
+            max-width: 520px;
+            margin: 0 0 14px;
+            color: var(--burgundy);
+            font-size: clamp(42px, 5vw, 62px);
+            line-height: 1.08;
+            letter-spacing: -0.045em;
+        }
+
+        .hero-description {
+            max-width: 520px;
+            margin: 0 0 16px;
+            font-size: 17px;
+            line-height: 1.45;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .hero-actions a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 38px;
+            padding: 8px 16px;
+            border: 1px solid #dcbfca;
+            border-radius: 999px;
+            color: var(--burgundy);
+            background: white;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .hero-actions .primary {
+            border-color: var(--burgundy);
+            color: white;
+            background: var(--burgundy);
+        }
+
+        .hero-note {
+            margin: 10px 0 0;
+            color: #7d6269;
+            font-size: 9px;
+        }
+
+        .hero-aside {
+            justify-self: end;
+            width: 410px;
+            max-width: 100%;
+        }
+
+        .portrait-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 12px 12px 0;
+        }
+
+        .portrait-row img {
+            width: 112px;
+            height: 112px;
+            object-fit: cover;
+            border: 10px solid rgba(255, 255, 255, 0.78);
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(96, 39, 57, 0.12);
+        }
+
+        .portrait-caption {
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .creative-card {
+            width: 350px;
+            max-width: 100%;
+            margin-left: auto;
+            padding: 24px 28px 22px;
+            border-radius: 16px;
+            color: white;
+            background: linear-gradient(135deg, #6d0e29 0%, #8c1e3e 100%);
+            box-shadow: 0 12px 28px rgba(120, 18, 45, 0.16);
+        }
+
+        .creative-card .eyebrow {
+            margin-bottom: 12px;
+            color: #f1cad3;
+            font-size: 10px;
+        }
+
+        .creative-card h2 {
+            max-width: 280px;
+            margin: 0 0 12px;
+            font-size: 27px;
+            line-height: 1.15;
+        }
+
+        .creative-card p:last-child {
+            margin: 0;
+            color: #ecced5;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        .about {
+            position: relative;
+            display: grid;
+            grid-template-columns: 31% 69%;
+            min-height: 250px;
+            padding: 58px 38px 42px;
+            background: #fffaf5;
+        }
+
+        .about::after {
+            width: 310px;
+            height: 240px;
+            right: -100px;
+            top: -120px;
+            border: 48px solid rgba(220, 150, 160, 0.12);
+            border-radius: 50%;
+            transform: rotate(-20deg);
+        }
+
+        .about-label,
+        .about-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-label h2 {
+            margin: 8px 0 0;
+            color: var(--burgundy);
+            font-size: 38px;
+            line-height: 1.05;
+        }
+
+        .about-content {
+            max-width: 650px;
+        }
+
+        .about-content > p:first-child {
+            margin: 0 0 30px;
+            font-size: 17px;
+            line-height: 1.45;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .stat {
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px;
+            border: 1px solid #e7dfe0;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .stat strong {
+            color: var(--burgundy);
+            font-size: 29px;
+        }
+
+        .stat span {
+            color: #70364a;
+        }
+
+        .interests {
+            position: relative;
+            min-height: 385px;
+            overflow: hidden;
+            padding: 42px 38px 48px;
+            background: #fffaf7;
+        }
+
+        .interests::after {
+            width: 360px;
+            height: 290px;
+            right: -150px;
+            bottom: -210px;
+            border: 52px solid rgba(224, 160, 168, 0.18);
+            border-radius: 50%;
+        }
+
+        .interests-heading,
+        #cards {
+            position: relative;
+            z-index: 2;
+        }
+
+        .interests-heading h2 {
+            margin: 8px 0 24px;
+            color: var(--burgundy);
+            font-size: 38px;
+            line-height: 1;
+        }
+
+        #cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            max-width: 1100px;
+        }
+
+        .card {
+            min-height: 128px;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            border: 1px solid #e2d7d8;
+            border-radius: 12px;
+            background: white;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 13px;
+        }
+
+        .card-number {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            color: white;
+            background: var(--burgundy);
+            font-weight: 800;
+        }
+
+        .card-tag {
+            padding: 4px 7px;
+            border-radius: 999px;
+            color: #8b3450;
+            background: #f7edf0;
+            font-size: 8px;
+        }
+
+        .card h3 {
+            margin: 0 0 7px;
+            font-size: 16px;
+        }
+
+        .card p {
+            margin: 0;
+            color: #6f6063;
+            font-size: 11px;
+            line-height: 1.45;
+        }
+
+        .card.featured {
+            color: white;
+            border-color: var(--burgundy);
+            background: linear-gradient(135deg, #68102a, #92223f);
+        }
+
+        .card.featured .card-number {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--burgundy);
+        }
+
+        .card.featured .card-tag {
+            color: #f3dbe1;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .card.featured p {
+            color: #ebcbd3;
+        }
+
+        @media (max-width: 900px) {
+            header {
+                padding: 0 20px;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 42px 20px;
+            }
+
+            .hero-aside {
+                width: 100%;
+                justify-self: start;
+                margin-top: 28px;
+            }
+
+            .portrait-row {
+                margin-left: 0;
+            }
+
+            .creative-card {
+                width: 100%;
+                margin: 0;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 42px 20px;
+            }
+
+            .interests {
+                padding: 42px 20px;
+            }
+
+            #cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .brand-mark {
+                width: 32px;
+                height: 32px;
+            }
+
+            .contact-button {
+                min-width: auto;
+                padding: 10px 14px;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+            .stats,
+            #cards {
+                grid-template-columns: 1fr;
+            }
+
+            .portrait-caption {
+                max-width: 140px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="brand" href="#top" aria-label="Начало">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Елис</span>
+        </a>
+        <nav aria-label="Основна навигация">
+            <ul>
+                <li><a href="#about">За мен</a></li>
+                <li><a href="#interests">Интереси</a></li>
+                <li><a href="#top">Начало</a></li>
+            </ul>
+            <button class="contact-button" type="button">Пиши ми</button>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Лично портфолио / Елис</p>
+                <p class="student-tag">Ученичка • 12. клас</p>
+                <h1>Здравей, аз съм Елис.<br>Рисувам своя път<br>към дизайна.</h1>
+                <p class="hero-description">Обичам да рисувам и искам да превърна въображението си в графичен дизайн.</p>
+                <div class="hero-actions">
+                    <a class="primary" href="projects.html">Виж интересите ми</a>
+                    <a href="mailto:elis@example.com">Свържи се</a>
+                </div>
+                <p class="hero-note">От първата скица до следващата голяма идея.</p>
+            </div>
+
+            <aside class="hero-aside" aria-label="За Елис">
+                <div class="portrait-row">
+                    <img src="images/profile-picture.jpg" alt="Елис">
+                    <p class="portrait-caption">Елис:<br>бъдещ графичен дизайнер</p>
+                </div>
+                <article class="creative-card">
+                    <p class="eyebrow">Моята творческа посока</p>
+                    <h2>Идеите започват с една рисунка.</h2>
+                    <p>Рисуване • въображение • дизайн<br>Моето портфолио започва оттук.</p>
+                </article>
+            </aside>
+        </section>
+
+        <section class="about" id="about">
+            <div class="about-label">
+                <p class="eyebrow">01 / За мен</p>
+                <h2>От хоби<br>към мечта.</h2>
+            </div>
+            <div class="about-content">
+                <p>Аз съм Елис и съм в 12. клас. Рисуването е моето любимо хоби и начин да изразявам идеите си. Искам да уча графичен дизайн, за да създам любопитна и креативна работа наистина визуална визия. Това портфолио е началото на моя творчески път.</p>
+                <div class="stats">
+                    <div class="stat"><strong>12</strong><span>клас</span></div>
+                    <div class="stat"><strong>Рисуване</strong><span>моето хоби</span></div>
+                    <div class="stat"><strong>Дизайн</strong><span>моята цел</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="interests" id="interests">
+            <div class="interests-heading">
+                <p class="eyebrow">02 / Творчески интереси</p>
+                <h2>Какво ме вдъхновява</h2>
+            </div>
+            <div id="cards">
+                <article class="card">
+                    <div class="card-top"><span class="card-number">01</span><span class="card-tag">линии</span></div>
+                    <h3>Рисуване</h3>
+                    <p>Изразявам идеите си чрез линии и форми.</p>
+                </article>
+                <article class="card">
+                    <div class="card-top"><span class="card-number">02</span><span class="card-tag">идеи</span></div>
+                    <h3>Скициране</h3>
+                    <p>От първа линия до нова идея.</p>
+                </article>
+                <article class="card">
+                    <div class="card-top"><span class="card-number">03</span><span class="card-tag">цвет</span></div>
+                    <h3>Цветове</h3>
+                    <p>Търся настроение във всяка палитра.</p>
+                </article>
+                <article class="card">
+                    <div class="card-top"><span class="card-number">04</span><span class="card-tag">форма</span></div>
+                    <h3>Композиция</h3>
+                    <p>Изследвам баланса между формите.</p>
+                </article>
+                <article class="card">
+                    <div class="card-top"><span class="card-number">05</span><span class="card-tag">поглед</span></div>
+                    <h3>Вдъхновение</h3>
+                    <p>Откривам идеи в света около мен.</p>
+                </article>
+                <article class="card featured">
+                    <div class="card-top"><span class="card-number">06</span><span class="card-tag">goal</span></div>
+                    <h3>Графичен дизайн</h3>
+                    <p>Посоката, в която искам да се развивам.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
